@@ -232,7 +232,17 @@ ChatALL 将来会实现历史消息保存功能，且支持多个 chat/thread/se
 
 所以，这段就不写了吧……
 
-## 多语言支持
+## 其它
+
+### 自定义图标
+
+图标文件放到 `src/assets/bots/knownothing-logo.png`，修改 `KnowNothingBot.js`：
+
+```JavaScript
+static _logoFilename = "knownothing-logo.png";
+```
+
+### 多语言支持
 
 多语言资源放在 `src/i18n/locales` 下，用语言代码命名的 .json 文件中。你需要至少为你的 bot 添加：
 
@@ -266,6 +276,14 @@ i18n.global.t("knowNothing.stringName")
 {{ $t("knowNothing.stringName") }}
 ```
 
+### 定制 user-agent
+
+有些网站会限制特定浏览器才能访问，所以需要在 `KnowNothingBot.js` 中：
+
+```JavaScript
+static _userAgent = "THE_RIGHT_USER_AGENT";
+```
+
 ## 最后
 
-没了...
+没了...欢迎提交 PR！
