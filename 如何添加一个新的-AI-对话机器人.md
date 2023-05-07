@@ -220,9 +220,9 @@ return this.isAvailable();
 3. 如果接口是 WebSocket，可以参考 `BingChatBot.js`
 
 发送消息和解析接收到的消息要根据 bot 的具体情况而处理。得到响应，或者出错了，要这么处理：
-1. 收到返回的部分文本，调用 `onUpdateResponse(text, callbackParam, false);`
-2. 如果返回数据中并不包含目前为止的所有文本，而是每次只返回最新的那部分，需要自己完成所有文本的拼装，再调用 `onUpdateResponse`
-3. 得到所有文本后，调用 `onUpdateResponse(text, callbackParam, true);` 完成所有数据的更新。如果文本之前已经都 `onUpdateResponse` 过，那么调用 `onUpdateResponse(null, callbackParam, false);` 可以达到同样效果
+1. 收到返回的部分文本，调用 `onUpdateResponse(callbackParam, {});`
+2. 如果返回数据中并不包含目前为止的所有文本，而是每次只返回最新的那部分，需要自己完成所有文本的拼装，再调用 `onUpdateResponse(callbackParam, {content: text, done: false)};`
+3. 得到所有文本后，调用 `onUpdateResponse(callbackParam, {content: text, done: true)};` 完成所有数据的更新。如果文本之前已经都 `onUpdateResponse` 过，那么调用 `onUpdateResponse(callbackParam, {done: true)};` 可以达到同样效果
 4. 正常结束，最后调用 `resolve()`
 5. 如果出错，需要调用 `reject(error)`。这个 `error` 既可以是个异常，也可以是个错误信息字符串。ChatALL 会自动处理它，把它显示给用户
 
