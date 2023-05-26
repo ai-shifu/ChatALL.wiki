@@ -25,33 +25,33 @@ export default class KnowNothingBot extends Bot {
 ```
 ### 第三步：让代码生效
 
-修改 `src/App.vue`，找到如下代码：
+修改 `src/bots/index.js`，找到如下代码：
 
 ```JavaScript
 // Bots
-import ChatGPT35Bot from "./bots/ChatGPT35Bot";
-import ChatGPT4Bot from "./bots/ChatGPT4Bot";
-import BingChatPreciseBot from "./bots/BingChatPreciseBot";
-import BingChatBalancedBot from "./bots/BingChatBalancedBot";
-import BingChatCreativeBot from "./bots/BingChatCreativeBot";
-import SparkBot from "./bots/SparkBot";
-import BardBot from "./bots/BardBot";
-import OpenAIAPI35Bot from "./bots/OpenAIAPI35Bot";
-import OpenAIAPI4Bot from "./bots/OpenAIAPI4Bot";
-import MOSSBot from "./bots/MOSSBot";
-import WenxinQianfanBot from './bots/WenxinQianfanBot';
+import ChatGPT35Bot from "@/bots/openai/ChatGPT35Bot";
+import ChatGPT4Bot from "@/bots/openai/ChatGPT4Bot";
+import ChatGPTBrowsingBot from "@/bots/openai/ChatGPTBrowsingBot";
+import BingChatPreciseBot from "@/bots/microsoft/BingChatPreciseBot";
+import BingChatBalancedBot from "@/bots/microsoft/BingChatBalancedBot";
+import BingChatCreativeBot from "@/bots/microsoft/BingChatCreativeBot";
+import SparkBot from "@/bots/SparkBot";
+import BardBot from "@/bots/BardBot";
+import OpenAIAPI35Bot from "@/bots/openai/OpenAIAPI35Bot";
+import OpenAIAPI4Bot from "@/bots/openai/OpenAIAPI4Bot";
+import MOSSBot from "@/bots/MOSSBot";
 ```
 
 任意位置增加一行：
 
 ```JavaScript
-import KnowNothingBot from './bots/KnowNothingBot';
+import KnowNothingBot from '@/bots/KnowNothingBot';
 ```
 
 再找到：
 
 ```JavaScript
-bots: [
+const all = [
   ChatGPT35Bot.getInstance(),
   ChatGPT4Bot.getInstance(),
   OpenAIAPI35Bot.getInstance(),
@@ -69,7 +69,7 @@ bots: [
 把你的 bot 放进去。注意，这里对各个 bot 的引用顺序，决定了它们在图标栏出现的顺序。比如，你希望你的 bot 在 ChatGPT 和 Bing Chat 之间，那么：
 
 ```JavaScript
-bots: [
+const all = [
   ChatGPT35Bot.getInstance(),
   ChatGPT4Bot.getInstance(),
   KnowNothingBot.getInstance(),  // You are here
