@@ -1,6 +1,6 @@
 # FAQ
 
-### Why can't ChatALL be deployed as a website?
+## Why can't ChatALL be deployed as a website?
 
 Eventually, it will be a website, but it's not feasible right now because:
 1. The reason why you can use your own accounts, like ChatGPT, Bing Chat, etc., in ChatALL, is because it's a client application that can bypass browser's cross-origin restrictions. If it were a website, it wouldn't be able to send and receive data from those LLMs.
